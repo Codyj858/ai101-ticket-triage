@@ -29,6 +29,9 @@ for ticket in load_tickets("train"):
     category = route(ticket)
     counts[category] +=1
 print(counts)
+tickets = load_tickets("train")
+first = tickets[0]
+print(first)
 
 
 if __name__ == "__main__":
