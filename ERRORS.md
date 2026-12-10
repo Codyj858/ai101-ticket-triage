@@ -1,4 +1,4 @@
-TEST RESULTS:
+TRAIN MISSES(examples):
     {'id': 'T008', 'text': 'can u add folders inside folders', 'expected': 'other', 'predicted': 'other-default'}
     {'id': 'T009', 'text': 'code from ur email didnt work', 'expected': 'billing', 'predicted': 'other-default'}
     {'id': 'T011', 'text': 'I want to downgrade from Team to Pro. Will I get a prorated credit for the rest of the month?', 'expected': 'billing', 'predicted': 'other-default'}
