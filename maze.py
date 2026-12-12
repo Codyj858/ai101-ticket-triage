@@ -25,6 +25,17 @@ grid, start, goal = load_maze()
 print(neighbors(grid, (1, 1)))
 print(neighbors(grid, (1, 2)))
 
+def show_grid_with_path(grid, path):
+    # make a mutable copy of rows
+    rows = [list(r) for r in grid]
+    for (r, c) in path:
+        ch = rows[r][c]
+        if ch not in ("S", "G", "#"):  # don’t overwrite walls/start/goal
+            rows[r][c] = "*"
+    # join back to strings and print
+    for r in rows:
+        print("".join(r))
+
 
 if __name__ == "__main__":
     grid, start, goal = load_maze()
@@ -33,9 +44,11 @@ if __name__ == "__main__":
     print("BFS path:", path_bfs)
     print("BFS path length:", len(path_bfs))
     print("BFS explored:", explored_bfs)
-    print("BFS max frontier:", max_frontier_bfs)
+    print("BFS max frontier:", max_frontier_bfs) 
+    show_grid_with_path(grid, path_bfs)
     path_dfs, explored_dfs, max_frontier_dfs = dfs(grid, start, goal)
     print("DFS path:", path_dfs)
     print("DFS path length:", len(path_dfs))
     print("DFS explored:", explored_dfs)
     print("DFS max frontier:", max_frontier_dfs)
+    show_grid_with_path(grid, path_dfs)

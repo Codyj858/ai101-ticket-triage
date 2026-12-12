@@ -51,3 +51,12 @@ REASONING:
         Expected: other, Predicted: other-default
         Feature request. “LaTeX” is a rare word, likely not in rules at all.
         Cause: missing keyword / feature-request coverage.
+
+| id   | expected  |predicted  |cause                                              | fixable?|
+|------|-----------|-----------|---------------------------------------------------|---------|
+| T012 | technical | other     | no technical rule; export/PDF/image words unused  | yes     |
+| T017 | technical | other     | no technical rule; UI bug words unused            | yes     |
+| T018 | account   | other     | very vague text, no clear account keyword         | no      |
+| T020 | account   | other     | no account rule for sign-in / code / SMS wording  | yes     |
+| T023 | billing   | other     | no billing rule for bank/payment wording          | yes     |
+| T026 | billing   | other     | no billing rule for auto‑renew/charge wording     | yes     |
