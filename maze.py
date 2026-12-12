@@ -28,5 +28,6 @@ print(neighbors(grid, (1, 2)))
 
 if __name__ == "__main__":
     grid, start, goal = load_maze()
-    print("\n".join(grid))
-    print(f"{len(grid)} rows x {len(grid[0])} columns, start {start}, goal {goal}")
+    from search import bfs
+    path = bfs(grid, start, goal)
+    print("BFS path:", path)
