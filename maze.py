@@ -1,5 +1,6 @@
 """Load the AI101 search maze."""
 from pathlib import Path
+from search import neighbors
 
 MAZE_FILE = Path(__file__).resolve().parent / "data" / "maze.txt"
 
@@ -19,6 +20,10 @@ def load_maze(path=MAZE_FILE):
             elif cell == "G":
                 goal = (r, c)
     return grid, start, goal
+
+grid, start, goal = load_maze()
+print(neighbors(grid, (1, 1)))
+print(neighbors(grid, (1, 2)))
 
 
 if __name__ == "__main__":

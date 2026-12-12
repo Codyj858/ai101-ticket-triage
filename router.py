@@ -18,11 +18,11 @@ def route(ticket):
     has_error = bool(ticket_words & error_keywords)
     has_login = bool(ticket_words & login_keywords)
     if has_login:
-        return "login_access"
+        return "account"
     elif has_billing:
         return "billing"
     else:
-        return "other-default"
+        return "other"
 
 counts = Counter()
 for ticket in load_tickets("train"):
@@ -33,6 +33,32 @@ tickets = load_tickets("train")
 first = tickets[0]
 print(first)
 
+
+def route_with_trace(text):
+    category = "other"
+    facts = {}
+    trace = []
+    ticket_words = words(text)
+    has_login = bool(ticket_words & login_keywords)
+    has_billing = bool(ticket_words & billing_keywords)
+
+    if has_billing:
+        facts["billing_issues"] = True
+        trace.append("rule_billing_issue_from_keywords")
+
+    if facts.get("billing_issues") and category == "other":
+        category = "billing"
+        trace.append("rule_billing_category_from_billing_issue")
+
+    if has_login:
+        facts["login_issues"] = True
+        trace.append("rule_login_issue_from_keywords")
+
+    if facts.get("login_issues") and category == "other":
+        category = "account"
+        trace.append("rule_account_from_login_issue")
+
+    return category, trace
 
 if __name__ == "__main__":
     ticket_words = (words("Account locked, can't log in to my billing page!"))
@@ -55,3 +81,5 @@ if __name__ == "__main__":
     print("has_billing_error:", has_billing_error)
     print("has_billing_no_error:", has_billing_no_error)
     print("has_login_or_billing_error:", has_login_or_billing_error)
+    print(route_with_trace("I can't log in, my account is locked"))
+    print(route_with_trace("You double charged my card for this month's billing"))
