@@ -16,27 +16,67 @@ def bfs(maze, start, goal):
     frontier = deque()
     frontier.append(start)
     visited = {start}
-    parent = {start: None}
+    parent = {}
+    found = False
+    explored = 0
+    max_frontier = 0
     while frontier:
         current = frontier.popleft()
+        explored +=1
+        max_frontier = max(max_frontier, len(frontier))
         if current == goal:
+            found = True
             break
         for n in neighbors(maze, current):
             if n not in visited:
                 visited.add(n)
                 parent[n] = current
                 frontier.append(n)
-    if goal not in parent:
+    if not found:
         return None
     else:
         node = goal
         path = []
-        while node is not None:
+        while node in parent:
             path.append(node)
             node = parent[node]
+        path.append(start)
         path.reverse()
 
-        return path
+        return path, explored, max_frontier
+
+def dfs(maze, start, goal):
+    frontier = [start]
+    visited = {start}
+    parent = {}
+    found = False
+    explored = 0
+    max_frontier = 0
+    while frontier:
+        current = frontier.pop()
+        explored +=1
+        max_frontier = max(max_frontier, len(frontier))
+        if current == goal:
+            found = True
+            break
+        for n in neighbors(maze, current):
+            if n not in visited:
+                visited.add(n)
+                parent[n] = current
+                frontier.append(n)
+    if not found:
+            return None
+    else:
+        node = goal
+        path = []
+        while node in parent:
+            path.append(node)
+            node = parent[node]
+        path.append(start)
+        path.reverse()
+
+        return path, explored, max_frontier
+
 
 ##if __name__ == "__main__":
     start = (0, 0)

@@ -28,6 +28,14 @@ print(neighbors(grid, (1, 2)))
 
 if __name__ == "__main__":
     grid, start, goal = load_maze()
-    from search import bfs
-    path = bfs(grid, start, goal)
-    print("BFS path:", path)
+    from search import bfs, dfs
+    path_bfs, explored_bfs, max_frontier_bfs = bfs(grid, start, goal)
+    print("BFS path:", path_bfs)
+    print("BFS path length:", len(path_bfs))
+    print("BFS explored:", explored_bfs)
+    print("BFS max frontier:", max_frontier_bfs)
+    path_dfs, explored_dfs, max_frontier_dfs = dfs(grid, start, goal)
+    print("DFS path:", path_dfs)
+    print("DFS path length:", len(path_dfs))
+    print("DFS explored:", explored_dfs)
+    print("DFS max frontier:", max_frontier_dfs)

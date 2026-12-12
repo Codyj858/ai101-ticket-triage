@@ -13,3 +13,8 @@ Most-common-category baseline on test tickets: 0.0
 
 Notes: 
     Router rules were frozen before evalutating on test tickets; no rules were changd after seeing test results.
+
+MAZE RESULTS:
+    bfs | maze | path length 22 | explored 53 | max frontier 3
+    dfs | maze | path length 22 | explored 22 | max frontier 3
+    
