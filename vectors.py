@@ -1,6 +1,7 @@
 from collections import Counter
 from tickets import load_tickets
 import numpy as np
+import math
 
 def load_training_tickets():
     tickets = load_tickets("train")
@@ -19,6 +20,23 @@ def tokenize_all(tickets):
         tokens = tokenize(text)
         all_tokens.append(tokens)
     return all_tokens
+
+def dot(a, b):
+    total = 0
+    for i in range(len(a)):
+        total += a[i] * b[i]
+    return total
+def norm(a):
+    total = 0
+    for x in a:
+        total += x * x
+    return math.sqrt(total)
+def distance(a, b):
+    total = 0
+    for i in range(len(a)):
+        diff = a[i] - b[i]
+        total += diff * diff
+    return math.sqrt(total)
 
 if __name__ == "__main__":
     tickets = load_training_tickets()
