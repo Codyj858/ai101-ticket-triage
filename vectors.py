@@ -2,6 +2,7 @@ from collections import Counter
 from tickets import load_tickets
 import numpy as np
 import math
+from math import sqrt
 
 def load_training_tickets():
     tickets = load_tickets("train")
@@ -37,6 +38,15 @@ def distance(a, b):
         diff = a[i] - b[i]
         total += diff * diff
     return math.sqrt(total)
+def cosine(u, v):
+    dot = sum(u[i] * v[i] for i in range(len(u)))
+    len_u = sqrt(sum(x*x for x in u))
+    len_v = sqrt(sum(y*y for y in v))
+    if len_u == 0 or len_v == 0:
+        return 0.0
+    else:
+        return dot / (len_u * len_v)
+
 
 if __name__ == "__main__":
     tickets = load_training_tickets()
@@ -62,3 +72,7 @@ if __name__ == "__main__":
     print("vector length:", len(vector))
     nonzero_words = [(vocab[i], count) for i, count in enumerate(vector) if count > 0]
     print(nonzero_words)
+
+    print(cosine([1, 0], [0, 1]))
+    print(cosine([1, 1], [2, 2]))
+    print(cosine([0, 0], [1, 2]))
