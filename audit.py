@@ -47,3 +47,21 @@ if __name__ == "__main__":
     std_mobile = statistics.pstdev(mobile_counts)
     print("std words web:", std_web)
     print("std words mobile:", std_mobile)
+    current_digi_run = 0
+    num_tickets_with_digit_run = 0
+    num_tickets_with_at_sign = 0
+    for ticket in test_tickets:
+        current_digi_run = 0
+        has_digit_run = False
+        for ch in ticket["text"]:
+            if ch.isdigit():
+                current_digi_run += 1
+            else:
+                current_digi_run = 0
+            if current_digi_run >= 6:
+                has_digit_run = True
+        if has_digit_run is True:
+            num_tickets_with_digit_run += 1
+        if "@" in ticket["text"]:
+            num_tickets_with_at_sign += 1
+    print("digit runs:", num_tickets_with_digit_run, "@ signs:", num_tickets_with_at_sign)
